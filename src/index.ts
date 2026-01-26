@@ -1,6 +1,8 @@
 import express, { Request, Response } from "express";
+import { toNodeHandler } from "better-auth/node";
 import cors from "cors";
 import subjectsRouter from "./routes/subjects";
+import { auth } from "./lib/auth";
 
 const app = express();
 const PORT = 8000;
@@ -15,6 +17,8 @@ app.use(
     credentials: true,
   }),
 );
+
+app.all("/api/auth/*splat", toNodeHandler(auth));
 
 // Middleware
 app.use(express.json());
